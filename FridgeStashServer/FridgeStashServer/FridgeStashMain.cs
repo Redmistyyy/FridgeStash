@@ -31,6 +31,7 @@ public record ModMetadata : AbstractModMetadata
 [Injectable(TypePriority = OnLoadOrder.PostDBModLoader + 1)]
 public class FridgeStashMain(ISptLogger<FridgeStashMain> logger, DatabaseService database, JsonUtil jsonUtil, SaveServer saveServer) : IOnLoad
 {
+    private static readonly string modName = "FRIDGE";
     private static readonly Dictionary<int, MongoId> KitchenStageContainers = new()
     {
         [1] = (MongoId)"69bd121cc924d8127294e054",
@@ -42,7 +43,7 @@ public class FridgeStashMain(ISptLogger<FridgeStashMain> logger, DatabaseService
     {
         hideoutFix();
 
-        logger.Info("Loading Fridge Stash");
+        //logger.Info($"{modName} Loading Fridge Stash");
         ItemsAdd();
         LocalesAdd();
 
@@ -67,7 +68,7 @@ public class FridgeStashMain(ISptLogger<FridgeStashMain> logger, DatabaseService
             return profile;
         });
 
-        logger.Info("Fridge Stash mod loaded successfully.");
+        logger.Info($"[{modName}] Fridge stash extension loaded successfully.");
     }
     private void ItemsAdd()
     {
@@ -88,7 +89,7 @@ public class FridgeStashMain(ISptLogger<FridgeStashMain> logger, DatabaseService
             sptItems[(MongoId)item.Key] = item.Value;
         }
 
-        logger.Info($"Merged {bridgeSlotsItems.Count} Fridge Stash item templates.");
+        //logger.Info($"Merged {bridgeSlotsItems.Count} Fridge Stash item templates.");
     }
 
     private void LocalesAdd()
@@ -120,7 +121,7 @@ public class FridgeStashMain(ISptLogger<FridgeStashMain> logger, DatabaseService
             globalLocales[localeCode] = new LazyLoad<Dictionary<string, string>>(() => localeEntries);
         }
 
-        logger.Info($"Merged Fridge Stash locale definitions into {globalLocales.Count} locale tables.");
+        //logger.Info($"Merged Fridge Stash locale definitions into {globalLocales.Count} locale tables.");
     }
 
     private static void ApplyLocaleEntries(Dictionary<string, string> destination, Dictionary<string, string>? source)
@@ -166,14 +167,25 @@ public class FridgeStashMain(ISptLogger<FridgeStashMain> logger, DatabaseService
             }
         }
 
-        logger.Info($"Synced Kitchen container state for {syncedProfileCount} profiles.");
+        //logger.Info($"Synced Kitchen container state for {syncedProfileCount} profiles.");
         return syncedProfileCount;
     }
 
     private static bool SyncKitchenContainer(SptProfile profile, MongoId kitchenAreaId)
     {
-        var pmcData = profile.CharacterData!.PmcData!;
-        var kitchenArea = pmcData.Hideout!.Areas!
+        var pmcData = profile?.CharacterData?.PmcData;
+        if (pmcData == null)
+        {
+            return false;
+        }
+
+        var hideoutAreas = pmcData.Hideout?.Areas;
+        if (hideoutAreas == null)
+        {
+            return false;
+        }
+
+        var kitchenArea = hideoutAreas
             .FirstOrDefault(area => area.Type == SPTarkov.Server.Core.Models.Enums.Hideout.HideoutAreas.Kitchen);
 
         if (kitchenArea?.Level is not int kitchenLevel || kitchenLevel <= 0 || !KitchenStageContainers.TryGetValue(kitchenLevel, out var kitchenContainerTpl))
@@ -181,17 +193,26 @@ public class FridgeStashMain(ISptLogger<FridgeStashMain> logger, DatabaseService
             return false;
         }
 
+        var inventory = pmcData.Inventory;
+        if (inventory == null)
+        {
+            return false;
+        }
+
+        inventory.HideoutAreaStashes ??= new Dictionary<string, MongoId>(StringComparer.Ordinal);
+        inventory.Items ??= new List<Item>();
+
         var stashKey = kitchenArea.Type.ToString();
         var profileChanged = false;
 
-        if (!pmcData.Inventory!.HideoutAreaStashes!.TryGetValue(stashKey, out var existingStashId) || existingStashId != kitchenAreaId)
+        if (!inventory.HideoutAreaStashes.TryGetValue(stashKey, out var existingStashId) || existingStashId != kitchenAreaId)
         {
-            pmcData.Inventory.HideoutAreaStashes[stashKey] = kitchenAreaId;
+            inventory.HideoutAreaStashes[stashKey] = kitchenAreaId;
             profileChanged = true;
         }
 
-        var existingKitchenContainer = pmcData.Inventory.Items!
-            .FirstOrDefault(item => item.Id == kitchenAreaId);
+        var existingKitchenContainer = inventory.Items
+            .FirstOrDefault(item => item != null && item.Id == kitchenAreaId);
         if (existingKitchenContainer is not null)
         {
             if (existingKitchenContainer.Template != kitchenContainerTpl)
@@ -203,7 +224,7 @@ public class FridgeStashMain(ISptLogger<FridgeStashMain> logger, DatabaseService
             return profileChanged;
         }
 
-        pmcData.Inventory!.Items!.Add(new Item
+        inventory.Items.Add(new Item
         {
             Id = kitchenAreaId,
             Template = kitchenContainerTpl
