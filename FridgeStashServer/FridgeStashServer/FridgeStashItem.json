@@ -1,0 +1,260 @@
+{
+  "69bd121cc924d8127294e054": {
+    "_id": "69bd121cc924d8127294e054",
+    "_name": "Kitchen_Stash_1",
+    "_parent": "63da6da4784a55176c018dba",
+    "_props": {
+      "AnimationVariantsNumber": 0,
+      "BackgroundColor": "blue",
+      "CanPutIntoDuringTheRaid": true,
+      "CanRequireOnRagfair": false,
+      "CanSellOnRagfair": true,
+      "CantRemoveFromSlotsDuringRaid": [],
+      "ConflictingItems": [],
+      "Description": "Item",
+      "DiscardLimit": -1,
+      "DiscardingBlock": false,
+      "DropSoundType": "None",
+      "ExamineExperience": 10,
+      "ExamineTime": 1,
+      "ExaminedByDefault": false,
+      "ExtraSizeDown": 0,
+      "ExtraSizeForceAdd": false,
+      "ExtraSizeLeft": 0,
+      "ExtraSizeRight": 0,
+      "ExtraSizeUp": 0,
+      "ForbidMissingVitalParts": true,
+      "ForbidNonEmptyContainers": false,
+      "Grids": [
+        {
+          "_id": "69bd130ee88012b61a0a15cf",
+          "_name": "GridView_1",
+          "_parent": "Kitchen_Stash_1",
+          "_props": {
+            "cellsH": 8,
+            "cellsV": 2,
+            "filters": [
+              {
+                "ExcludedFilter": [],
+                "Filter": [
+                  "5af0484c86f7740f02001f7f",
+                  "5e54f6af86f7742199090bf3",
+                  "5bc9be8fd4351e00334cae6e",
+                  "543be6674bdc2df1348b4569",
+                  "6389c6463485cf0eeb260715",
+                  "67586af7036d7f3da60c3612",
+                  "67586b7e49c2fa592e0d8ed9"
+                ]
+              }
+            ],
+            "isSortingTable": false,
+            "maxCount": 0,
+            "maxWeight": 0,
+            "minCount": 0
+          },
+          "_proto": "55d329c24bdc2d892f8b4567"
+        },
+        {
+          "_id": "69bd130ee88012b61a0a15d0",
+          "_name": "GridView_2",
+          "_parent": "Kitchen_Stash_1",
+          "_props": {
+            "cellsH": 8,
+            "cellsV": 8,
+            "filters": [
+              {
+                "ExcludedFilter": [],
+                "Filter": [
+                  "5af0484c86f7740f02001f7f",
+                  "5e54f6af86f7742199090bf3",
+                  "5bc9be8fd4351e00334cae6e",
+                  "543be6674bdc2df1348b4569",
+                  "6389c6463485cf0eeb260715",
+                  "67586af7036d7f3da60c3612",
+                  "67586b7e49c2fa592e0d8ed9"
+                ]
+              }
+            ],
+            "isSortingTable": false,
+            "maxCount": 0,
+            "maxWeight": 0,
+            "minCount": 0
+          },
+          "_proto": "55d329c24bdc2d892f8b4567"
+        }
+      ],
+      "Height": 1,
+      "HideEntrails": false,
+      "InsuranceDisabled": false,
+      "IsAlwaysAvailableForInsurance": false,
+      "IsLockedafterEquip": false,
+      "IsSecretExitRequirement": false,
+      "IsSpecialSlotOnly": false,
+      "IsUnbuyable": false,
+      "IsUndiscardable": false,
+      "IsUngivable": false,
+      "IsUnremovable": false,
+      "IsUnsaleable": false,
+      "ItemSound": "generic",
+      "LayoutName": "kitchen_stash_1",
+      "LeftHandItem": false,
+      "LootExperience": 20,
+      "MergesWithChildren": false,
+      "Name": "Kitchen_Stash_lvl1",
+      "NotShownInSlot": false,
+      "Prefab": {
+        "path": "",
+        "rcid": ""
+      },
+      "QuestItem": false,
+      "QuestStashMaxCount": 0,
+      "RagFairCommissionModifier": 1,
+      "RarityPvE": "Not_exist",
+      "RepairCost": 0,
+      "RepairSpeed": 0,
+      "ShortName": "Item",
+      "Slots": [],
+      "StackMaxSize": 1,
+      "StackObjectsCount": 1,
+      "Unlootable": false,
+      "UnlootableFromSide": [],
+      "UnlootableFromSlot": "FirstPrimaryWeapon",
+      "UsePrefab": {
+        "path": "",
+        "rcid": ""
+      },
+      "Weight": 1,
+      "Width": 1
+    },
+    "_type": "Item"
+  },
+  "69bd1282c0e1b661eceb9cf6": {
+    "_id": "69bd1282c0e1b661eceb9cf6",
+    "_name": "Kitchen_Stash_2",
+    "_parent": "63da6da4784a55176c018dba",
+    "_props": {
+      "AnimationVariantsNumber": 0,
+      "BackgroundColor": "blue",
+      "CanPutIntoDuringTheRaid": true,
+      "CanRequireOnRagfair": false,
+      "CanSellOnRagfair": true,
+      "CantRemoveFromSlotsDuringRaid": [],
+      "ConflictingItems": [],
+      "Description": "Item",
+      "DiscardLimit": -1,
+      "DiscardingBlock": false,
+      "DropSoundType": "None",
+      "ExamineExperience": 10,
+      "ExamineTime": 1,
+      "ExaminedByDefault": false,
+      "ExtraSizeDown": 0,
+      "ExtraSizeForceAdd": false,
+      "ExtraSizeLeft": 0,
+      "ExtraSizeRight": 0,
+      "ExtraSizeUp": 0,
+      "ForbidMissingVitalParts": true,
+      "ForbidNonEmptyContainers": false,
+      "Grids": [
+        {
+          "_id": "69bd134a0b1d2cdd9d63e14b",
+          "_name": "GridView_1",
+          "_parent": "Kitchen_Stash_2",
+          "_props": {
+            "cellsH": 14,
+            "cellsV": 2,
+            "filters": [
+              {
+                "ExcludedFilter": [],
+                "Filter": [
+                  "5af0484c86f7740f02001f7f",
+                  "5e54f6af86f7742199090bf3",
+                  "5bc9be8fd4351e00334cae6e",
+                  "543be6674bdc2df1348b4569",
+                  "6389c6463485cf0eeb260715",
+                  "67586af7036d7f3da60c3612",
+                  "67586b7e49c2fa592e0d8ed9"
+                ]
+              }
+            ],
+            "isSortingTable": false,
+            "maxCount": 0,
+            "maxWeight": 0,
+            "minCount": 0
+          },
+          "_proto": "55d329c24bdc2d892f8b4567"
+        },
+        {
+          "_id": "69bd134a0b1d2cdd9d63e14c",
+          "_name": "GridView_2",
+          "_parent": "Kitchen_Stash_2",
+          "_props": {
+            "cellsH": 14,
+            "cellsV": 8,
+            "filters": [
+              {
+                "ExcludedFilter": [],
+                "Filter": [
+                  "5af0484c86f7740f02001f7f",
+                  "5e54f6af86f7742199090bf3",
+                  "5bc9be8fd4351e00334cae6e",
+                  "543be6674bdc2df1348b4569",
+                  "6389c6463485cf0eeb260715",
+                  "67586af7036d7f3da60c3612",
+                  "67586b7e49c2fa592e0d8ed9"
+                ]
+              }
+            ],
+            "isSortingTable": false,
+            "maxCount": 0,
+            "maxWeight": 0,
+            "minCount": 0
+          },
+          "_proto": "55d329c24bdc2d892f8b4567"
+        }
+      ],
+      "Height": 1,
+      "HideEntrails": false,
+      "InsuranceDisabled": false,
+      "IsAlwaysAvailableForInsurance": false,
+      "IsLockedafterEquip": false,
+      "IsSecretExitRequirement": false,
+      "IsSpecialSlotOnly": false,
+      "IsUnbuyable": false,
+      "IsUndiscardable": false,
+      "IsUngivable": false,
+      "IsUnremovable": false,
+      "IsUnsaleable": false,
+      "ItemSound": "generic",
+      "LayoutName": "kitchen_stash_2",
+      "LeftHandItem": false,
+      "LootExperience": 20,
+      "MergesWithChildren": false,
+      "Name": "Kitchen_Stash_lvl2",
+      "NotShownInSlot": false,
+      "Prefab": {
+        "path": "",
+        "rcid": ""
+      },
+      "QuestItem": false,
+      "QuestStashMaxCount": 0,
+      "RagFairCommissionModifier": 1,
+      "RarityPvE": "Not_exist",
+      "RepairCost": 0,
+      "RepairSpeed": 0,
+      "ShortName": "Item",
+      "Slots": [],
+      "StackMaxSize": 1,
+      "StackObjectsCount": 1,
+      "Unlootable": false,
+      "UnlootableFromSide": [],
+      "UnlootableFromSlot": "FirstPrimaryWeapon",
+      "UsePrefab": {
+        "path": "",
+        "rcid": ""
+      },
+      "Weight": 1,
+      "Width": 1
+    },
+    "_type": "Item"
+  }
+}

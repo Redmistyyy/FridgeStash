@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <ServerModFolderName>rm-fridgeStashServer</ServerModFolderName>
+    <SPTPath Condition="'$(SPTPath)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\SPT\</SPTPath>
+    <SPTPath Condition="'$(SPTPath)' != '' and !HasTrailingSlash('$(SPTPath)')">$(SPTPath)\</SPTPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SPTarkov.DI" Version="4.0.13" />
+    <PackageReference Include="SPTarkov.Server.Core" Version="4.0.13" />
+    <PackageReference Include="SemanticVersioning" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="FridgeStashItem.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="FridgeStashLocales.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+    </None>
+  </ItemGroup>
+
+  <Target Name="DeployToSptModsFolder" AfterTargets="Build" Condition="Exists('$(SPTPath)user\mods')">
+    <PropertyGroup>
+      <ServerModOutputDirectory>$(SPTPath)user\mods\$(ServerModFolderName)\</ServerModOutputDirectory>
+    </PropertyGroup>
+    <ItemGroup>
+      <ServerOutputFiles Include="$(TargetDir)**\*" />
+    </ItemGroup>
+    <MakeDir Directories="$(ServerModOutputDirectory)" />
+    <Copy
+      SourceFiles="@(ServerOutputFiles)"
+      DestinationFiles="@(ServerOutputFiles->'$(ServerModOutputDirectory)%(RecursiveDir)%(Filename)%(Extension)')"
+      SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

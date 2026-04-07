@@ -1,0 +1,36 @@
+{
+  "default": {
+    "FridgeStash/Hideout/KitchenFridge": "Fridge",
+    "FridgeStash/Hideout/KitchenCaption": "Fridge",
+    "69bd121cc924d8127294e054 Name": "Kitchen stash",
+    "69bd121cc924d8127294e054 ShortName": "Fridge",
+    "69bd121cc924d8127294e054 Description": "A kitchen storage container for food, drinks, and small medical supplies.",
+    "69bd1282c0e1b661eceb9cf6 Name": "Kitchen stash",
+    "69bd1282c0e1b661eceb9cf6 ShortName": "Fridge",
+    "69bd1282c0e1b661eceb9cf6 Description": "An upgraded kitchen storage container with extra capacity for food, drinks, and small medical supplies."
+  },
+  "en": {
+    "FridgeStash/Hideout/KitchenFridge": "Fridge",
+    "FridgeStash/Hideout/KitchenCaption": "Fridge"
+  },
+  "ch": {
+    "FridgeStash/Hideout/KitchenFridge": "打开冰箱",
+    "FridgeStash/Hideout/KitchenCaption": "冰箱",
+    "69bd121cc924d8127294e054 Name": "厨房储物柜",
+    "69bd121cc924d8127294e054 ShortName": "冰箱",
+    "69bd121cc924d8127294e054 Description": "用于存放食物、饮料和小型医疗用品的厨房储物容器。",
+    "69bd1282c0e1b661eceb9cf6 Name": "厨房储物柜",
+    "69bd1282c0e1b661eceb9cf6 ShortName": "冰箱",
+    "69bd1282c0e1b661eceb9cf6 Description": "升级后的厨房储物容器，能存放更多食物、饮料和小型医疗用品。"
+  },
+  "ru": {
+    "FridgeStash/Hideout/KitchenFridge": "Холодильник",
+    "FridgeStash/Hideout/KitchenCaption": "Холодильник",
+    "69bd121cc924d8127294e054 Name": "Кухонный шкаф",
+    "69bd121cc924d8127294e054 ShortName": "Холод.",
+    "69bd121cc924d8127294e054 Description": "Кухонный контейнер для хранения еды, напитков и небольших медикаментов.",
+    "69bd1282c0e1b661eceb9cf6 Name": "Кухонный шкаф",
+    "69bd1282c0e1b661eceb9cf6 ShortName": "Холод.",
+    "69bd1282c0e1b661eceb9cf6 Description": "Улучшенный кухонный контейнер с увеличенной вместимостью для еды, напитков и небольших медикаментов."
+  }
+}

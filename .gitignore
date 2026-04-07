@@ -1,0 +1,24 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio / VS Code
+**/.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Agent / memory traces
+memories/
+.github/agents/
+
+# Local artifacts
+weaponstand_stash_1.bundle
+*.log
+*.db
+
+# OS junk
+.DS_Store
+Thumbs.db
